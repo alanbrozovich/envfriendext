@@ -272,6 +272,8 @@
         align-items: center;
         justify-content: center;
         padding: 4px 8px;
+        min-height: 23px;
+        box-sizing: border-box;
     }
 
     .current-override {
