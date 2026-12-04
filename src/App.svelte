@@ -159,6 +159,12 @@
             <div class="more-info">
                 <div class="details current-override" class:overrideApplied={isOverriedApplied(proj)}>
                     {getSelectedEnvUsed(proj)}
+                    {#if isOverriedApplied(proj)}
+                    <span
+                        class="icon-clear-override"
+                        on:click|stopPropagation="{() => __overrideEF(proj.name, model._imenvt_)}"
+                        role="none">✕</span>
+                    {/if}
                 </div>
             </div>
         </div>
@@ -171,8 +177,6 @@
                 <div>{env.name || env.id}</div>
                 {#if env.selected}
                 <span class="icon-selected">✓</span>
-                {/if} {#if env.override}
-                <span class="icon-override" on:click|stopPropagation="{() => __overrideEF(proj.name, model._imenvt_)}" role="none">✕</span>
                 {/if}
             </div>
             {/each}
@@ -297,17 +301,26 @@
 
     .icon-selected {
       font-size: 12px;
-      color: #aaa;
+      color: #fff;
+      font-weight: 500;
     }
 
-    .icon-override {
+    .icon-clear-override {
+      color: #fff;
       font-size: 11px;
-      color: coral;
+      line-height: 1;
       cursor: pointer;
-      padding: 2px 4px;
+      margin-left: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      transition: background-color 0.12s ease;
     }
-    .icon-override:hover {
-      color: #ff4444;
+    .icon-clear-override:hover {
+      background-color: rgba(255, 255, 255, 0.3);
     }
 
     .cont {
